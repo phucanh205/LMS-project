@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, Redirect } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -7,19 +7,39 @@ import SignInPage from "@/pages/SignInPage";
 import SignUpPage from "@/pages/SignUpPage";
 import VerificationPage from "@/pages/VerificationPage";
 import ResetPasswordPage from "@/pages/ResetPasswordPage";
+import ClassesPage from "@/pages/ClassesPage";
+import CreateClassPage from "@/pages/CreateClassPage";
+import ManageStudentsPage from "@/pages/ManageStudentsPage";
+import ClassFilesPage from "@/pages/ClassFilesPage";
+import AttendancePage from "@/pages/AttendancePage";
 import DashboardPage from "@/pages/DashboardPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={SignInPage} />
       <Route path="/signin" component={SignInPage} />
       <Route path="/signup" component={SignUpPage} />
       <Route path="/verification" component={VerificationPage} />
       <Route path="/reset-password" component={ResetPasswordPage} />
       <Route path="/forgot-password" component={ResetPasswordPage} />
+      
+      {/* Main app routes */}
+      <Route path="/classes" component={ClassesPage} />
+      <Route path="/classes/create" component={CreateClassPage} />
+      <Route path="/classes/:id/students" component={ManageStudentsPage} />
+      <Route path="/classes/:id/files" component={ClassFilesPage} />
+      <Route path="/attendance" component={AttendancePage} />
       <Route path="/dashboard" component={DashboardPage} />
+      <Route path="/notifications" component={DashboardPage} />
+      <Route path="/files" component={DashboardPage} />
+      <Route path="/profile" component={DashboardPage} />
+      
+      {/* Redirect root to classes (main page after login) */}
+      <Route path="/">
+        {() => <Redirect to="/classes" />}
+      </Route>
+      
       <Route component={NotFound} />
     </Switch>
   );
