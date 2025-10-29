@@ -14,6 +14,7 @@ import ClassFilesPage from "@/pages/ClassFilesPage";
 import AttendancePage from "@/pages/AttendancePage";
 import NotificationsPage from "@/pages/NotificationsPage";
 import ProfilePage from "@/pages/ProfilePage";
+import FilesPage from "@/pages/FilesPage";
 import DashboardPage from "@/pages/DashboardPage";
 import NotFound from "@/pages/not-found";
 
@@ -34,8 +35,8 @@ function Router() {
       <Route path="/attendance" component={AttendancePage} />
       <Route path="/notifications" component={NotificationsPage} />
       <Route path="/profile" component={ProfilePage} />
+      <Route path="/files" component={FilesPage} />
       <Route path="/dashboard" component={DashboardPage} />
-      <Route path="/files" component={DashboardPage} />
       
       {/* Redirect root to classes (main page after login) */}
       <Route path="/">
